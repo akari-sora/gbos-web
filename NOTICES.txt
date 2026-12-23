@@ -22,6 +22,8 @@ them all in its recipe.tar. There is no warranty, to the extent the law permits.
   https://gitlab.alpinelinux.org/alpine/aports, main/busybox, commit c3ef5d10e6ef6528852c51f0564963e2f8c1be19.
 - Zig 0.16.0's standard library and compiler_rt, in the emulated CPU and the guest programs, MIT: see 4.
 - musl, linked into the guest programs: see 4.
+- The page on a web address hands it out as kernel.wasm: the kernel for several processors, which lies in android.wasm as
+  a patch, taken out by web/site/make.mjs.
 
 2. virgl.mjs and virgl.wasm (GPL-2.0-or-later as a whole)
 ---------------------------------------------------------
@@ -66,7 +68,8 @@ SUCH DAMAGE.
 ----------------------------------------------------------------------------------
 - gbos-init (from wasmdroid's kw-init), zz-gbos.rc (from its zz-kw-android.rc) and watch.sh (wasmdroid's):
   GPL-2.0-or-later. Source: web/guest.
-- gbos-bpfmap, gbos-postfs, bpfmaps.sh, provision.sh, gscd.rc and gscutil.rc: GPL-3.0-or-later. Source: web/guest.
+- gbos-bpfmap, gbos-postfs, ask.sh, provision.sh, gbos.cil, service_contexts, gscd.rc and gscutil.rc: GPL-3.0-or-later.
+  Source: web/guest.
 - musl and Zig 0.16.0's compiler_rt, linked into these programs: see 4.
 
 4. The MIT parts
