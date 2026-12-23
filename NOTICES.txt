@@ -1,0 +1,153 @@
+Notices for the files that web/build.sh makes: android.wasm, virgl.mjs, virgl.wasm, gbos-boot.erofs
+===================================================================================================
+They hold no file of Google's recovery image. Their recipes, patches and pinned sources are in the directory web/ of
+https://gitlab.com/aa22396584/googlebook-anywhere (web/build.sh, web/kernel, web/page, web/guest). Their complete source
+code is the archive googlebook-web-source.tar, offered in the same place as these files (web/build.sh source makes it).
+unkernel means https://github.com/Aditya1404Sal/unkernel at commit 45b9cf64a9f2392c7627f4f3b03ff7a3e3571e25, a fork of
+https://github.com/pithings/unkernel. Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>, Copyright (C) 2026 Aditya Salunkhe.
+Our changes and our own files: Copyright (C) 2026 ImL1s. The texts of the GNU GPL version 2 and of the two MIT licences of
+unkernel and wasmdroid are in web/LICENSES, that of the GNU GPL version 3 is the file LICENSE beside web/; the archive has
+them all in its recipe.tar. There is no warranty, to the extent the law permits.
+
+1. android.wasm (GPL-2.0-only as a whole)
+-----------------------------------------
+- Linux 7.3.4, GPL-2.0-only WITH Linux-syscall-note: tag v7.3.4 (commit 7595a62d45ee1a2297eafa5f2ef5d0a45142d84d) of
+  https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git, with unkernel's kernel/patches/linux, whose arch/wasm
+  grew from https://github.com/joelseverin/linux-wasm by Joel Severin, and with the patches in web/kernel.
+- unkernel's emulated AArch64 CPU and guest programs, GPL-2.0-or-later, with web/kernel/unkernel-fork.patch. What they are
+  built against is in unkernel's THIRD-PARTY.md.
+- BusyBox 1.37.0, GPL-2.0-only: Alpine Linux 3.24's package busybox-static 1.37.0-r31, unmodified. Alpine linked it with
+  musl 1.2.5 (see 4) and with utmps 0.1.3.2 and skalibs 2.14.5.0 (https://skarnet.org/software), ISC (see 5).
+  Source: https://busybox.net/downloads/busybox-1.37.0.tar.bz2 with the patches and the configuration in
+  https://gitlab.alpinelinux.org/alpine/aports, main/busybox, commit c3ef5d10e6ef6528852c51f0564963e2f8c1be19.
+- Zig 0.16.0's standard library and compiler_rt, in the emulated CPU and the guest programs, MIT: see 4.
+- musl, linked into the guest programs: see 4.
+
+2. virgl.mjs and virgl.wasm (GPL-2.0-or-later as a whole)
+---------------------------------------------------------
+- unkernel's glue (gl/wasm), GPL-2.0-or-later, with web/page/unkernel-gl.patch.
+- virglrenderer 1.3.0 (https://gitlab.freedesktop.org/virgl/virglrenderer), MIT, much of it derived from Mesa:
+  Copyright Red Hat, Inc., VMware, Inc., Collabora Ltd., Intel Corporation, Google LLC and the other virglrenderer and
+  Mesa authors.
+- Emscripten 6.0.13 (the JavaScript glue and its WebGL bindings), MIT: Copyright (c) 2010-2014 Emscripten authors.
+- musl (Emscripten's libc), MIT: see 4.
+- compiler-rt, Apache-2.0 WITH LLVM-exception: Copyright the LLVM Project contributors.
+
+virglrenderer's scatter/gather routines (src/vrend/iov.c) are under this notice:
+
+Copyright (C) 2002 Michael Ringgaard. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. Neither the name of the project nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+
+3. gbos-boot.erofs (programs and scripts side by side, each under its own licence)
+----------------------------------------------------------------------------------
+- gbos-init (from wasmdroid's kw-init), zz-gbos.rc (from its zz-kw-android.rc) and watch.sh (wasmdroid's):
+  GPL-2.0-or-later. Source: web/guest.
+- gbos-bpfmap, gbos-postfs, bpfmaps.sh, provision.sh, gscd.rc and gscutil.rc: GPL-3.0-or-later. Source: web/guest.
+- musl and Zig 0.16.0's compiler_rt, linked into these programs: see 4.
+
+4. The MIT parts
+----------------
+musl: Copyright (c) 2005-2020 Rich Felker, et al. (https://musl.libc.org). Zig: Copyright (c) Zig contributors
+(https://ziglang.org). Each MIT part named above is under this notice:
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+5. The ISC parts
+----------------
+utmps: Copyright (c) 2018-2025 Laurent Bercot <ska-skaware@skarnet.org>. skalibs: Copyright (c) 2011-2025 Laurent Bercot
+<ska-skaware@skarnet.org>. Both are under this notice:
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+6. vendor-small.erofs, the driver image of the page on a web address (web/build.sh site)
+----------------------------------------------------------------------------------------
+It is not one of the four files above. It holds the vendor, odm and dlkm directories of the LineageOS 24 image for virtual
+machines in wasmdroid's release v0.0.1 (https://github.com/Aditya1404Sal/wasmdroid), without the kernel modules and without the
+two Vulkan drivers that draw on the processor. Every file in it is unchanged. Most of it is Apache-2.0; the notices and licence
+texts of most of its projects are in the image itself (vendor/etc/NOTICE.xml.gz, */etc/NOTICE.xml.gz, and in each APEX).
+Two of its libraries are LGPL-2.1-or-later, linked dynamically: alsa-lib (libasound, vendor/etc/alsa) and libexif
+(vendor/lib64/libexif.so). Their source is in googlebook-web-source.tar, the licence in web/LICENSES/LGPL-2.1.txt.
+
+The notices in the image do not name these files:
+
+- Mesa 26.2.3 (https://mesa3d.org): vendor/lib64/libgallium_dri.so, vendor/lib64/egl/libEGL_mesa.so, libGLESv1_CM_mesa.so and
+  libGLESv2_mesa.so, and vendor/lib64/hw/vulkan.virtio.so. MIT, for the most part: Copyright (C) 1999-2007 Brian Paul, and the
+  other Mesa authors. The notices and licence texts that Android's copy of Mesa carries are in web/LICENSES/Mesa.txt.
+  libgallium_dri.so holds parts of LLVM 16 (https://llvm.org), Apache-2.0 WITH LLVM-exception: Copyright the LLVM Project
+  contributors. The text of Apache-2.0 is in web/LICENSES/Mesa.txt too.
+- pci.ids (https://pci-ids.ucw.cz), GPL-2.0-or-later or 3-clause BSD: Copyright Martin Mares and Albert Pool. usb.ids
+  (http://www.linux-usb.org/usb-ids.html), the same: maintained by Stephen J. Gowdy. Both are source files themselves.
+- wireless-regdb (https://git.kernel.org/pub/scm/linux/kernel/git/wens/wireless-regdb.git): vendor/firmware/regulatory.db and
+  regulatory.db.p7s, ISC, under this notice:
+
+Copyright (c) 2008, Luis R. Rodriguez <mcgrof@gmail.com>
+Copyright (c) 2008, Johannes Berg <johannes@sipsolutions.net>
+Copyright (c) 2008, Michael Green <Michael.Green@Atheros.com>
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+7. The two fonts of the page on a web address (web/site/fonts)
+--------------------------------------------------------------
+Anybody: Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody). Instrument Sans: Copyright
+2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans). Both are under the SIL Open Font
+License 1.1 (web/LICENSES/OFL-1.1.txt), and both are cut down to Latin letters.
